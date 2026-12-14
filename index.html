@@ -1,96 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a0b0e">
-<title>CIO Desk · Paper Trading Platform</title>
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c0c13"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>CIO Desk · Paper portfolio</title>
 <style>
-  :root {
-    --bg: #0a0b0e;
-    --card: #12141a;
-    --border: #252830;
-    --text: #f1f3f5;
-    --muted: #8b929a;
-    --green: #3dd68c;
-    --red: #ff6b6b;
-    --amber: #f5a623;
-    --blue: #5b9dff;
-    --accent: #7c9cff;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-    padding: 12px;
-    max-width: 480px;
-    margin: 0 auto;
-    -webkit-font-smoothing: antialiased;
-  }
-  header { text-align: center; padding: 20px 0 12px; border-bottom: 1px solid var(--border); margin-bottom: 12px; }
-  h1 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; }
-  .subtitle { color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
-  .status { display: inline-flex; align-items: center; gap: 6px; background: #1a1d27; color: var(--amber); font-size: 0.7rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; margin-top: 8px; border: 1px solid #2e3340; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
-  .card h2 { font-size: 0.9rem; margin-bottom: 8px; color: var(--accent); font-weight: 600; }
-  .row { display: flex; justify-content: space-between; margin: 5px 0; font-size: 0.85rem; }
-  .label { color: var(--muted); }
-  .value { font-weight: 500; }
-  .score { font-weight: 700; color: var(--green); }
-  .note { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
-  footer { text-align: center; color: var(--muted); font-size: 0.7rem; padding: 16px 0 8px; border-top: 1px solid var(--border); margin-top: 8px; }
-  .updated { color: var(--amber); font-weight: 600; }
+*{box-sizing:border-box}body{margin:0;color:#f6f5ff;background:radial-gradient(ellipse at 34% 0,#211b39,transparent 48%),#0c0c13;min-height:100vh;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color-scheme:dark}main{max-width:1110px;margin:auto;padding:26px 4% 110px}header,.row,nav,.brand,.pair,summary,.key{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:27px}.brand{font-size:21px;font-weight:700;letter-spacing:-.7px}.badge{background:#302839;color:#f6d5a6;border:1px solid #544052;padding:6px 10px;border-radius:30px;font-size:12px}nav{justify-content:center;gap:6px}button{font:inherit;background:none;border:0;color:#b3afc7;cursor:pointer;border-radius:11px;padding:0 16px;min-height:44px;font-size:14px;font-weight:550}button[aria-pressed=true]{background:#393052;color:#e1d5ff}button:hover,summary:hover{background-color:#ffffff0a}button:focus-visible,summary:focus-visible{outline:2px solid #bca1ff}article{background:#171720;border:1px solid #2b2939;border-radius:23px;padding:23px;min-width:0}.hero{background:radial-gradient(ellipse at 90% 0,#312550,transparent 55%),linear-gradient(140deg,#211d30,#15151f);border-color:#3a334f}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.stack{display:grid;gap:18px;align-content:start;min-width:0}h1,h2,p{margin:0}h1{font-size:clamp(38px,5vw,53px);letter-spacing:-2px;margin:9px 0 5px}h2{font-size:19px;letter-spacing:-.5px}small,.muted,p{color:#b4b1c7;font-size:13px;line-height:1.55}small{display:block}.up{color:#67e7b9}.down{color:#ff909e}.purple{color:#c8adff}.ranges{display:flex;gap:3px;background:#10101b;padding:4px;border-radius:14px;margin:18px 0}.ranges button{flex:1;padding:0}.key{justify-content:start;gap:7px;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#b596ff}.blue{background:#72c5ff}.chart{width:100%;height:208px;display:block;touch-action:pan-y;cursor:crosshair;margin:12px 0 2px}.stats{display:flex;gap:12px;margin-top:18px}.stats div{flex:1}.stats b{display:block;margin-top:5px;font-size:17px}.line{height:10px;display:flex;overflow:hidden;border-radius:12px;margin:18px 0 13px;background:#47435d}.line i{background:linear-gradient(90deg,#936cff,#c6adff)}.stock, .entry{border-top:1px solid #302e3c;margin-top:13px;padding-top:13px}.stock:first-of-type,.entry:first-of-type{border:0;padding-top:0;margin-top:21px}summary{cursor:pointer;list-style:none;border-radius:9px;min-height:48px}summary::-webkit-details-marker{display:none}.pair{justify-content:start}.symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:13px;font-weight:700;background:color-mix(in srgb,currentColor 13%,transparent);font-size:17px}.price{text-align:right;margin-left:auto}.arrow{color:#aaa4bf;font-size:21px}details[open] .arrow{transform:rotate(90deg)}.detail{margin:13px 0 3px;background:#101019;border-radius:14px;padding:14px}.detail .stats{margin-top:10px}.detail b{font-size:14px}.text{padding:0;color:#c8adff}footer{text-align:center;margin-top:23px}nav svg{display:none}#stamp{font-size:12px}#read{min-height:20px}b{font-weight:600}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{max-width:620px;padding-top:19px}header{margin-bottom:18px}article{padding:18px}.chart{height:159px}nav{position:fixed;bottom:0;left:0;right:0;z-index:3;background:#15141ef5;backdrop-filter:blur(18px);padding:9px 6px calc(9px + env(safe-area-inset-bottom));border-top:1px solid #343142}nav button{flex:1;display:grid;justify-items:center;gap:5px;font-size:12px;padding:5px}nav svg{display:block}nav button[aria-pressed=true]{background:none;color:#c3a4ff}.stats b{font-size:15px}.grid,.stack{gap:13px}.ranges{margin:13px 0}.key{font-size:12px}.stats{gap:6px}}
 </style>
-</head>
-<body>
-  <header>
-    <h1>CIO Desk</h1>
-    <div class="subtitle">Paper Trading Platform · Multi-Agent</div>
-    <div class="status">CAUTIOUS REGIME · PAPER ONLY</div>
-  </header>
-
-  <div class="card">
-    <h2>Confirmed 70+ Scores</h2>
-    <div class="row"><span class="label">MU</span><span class="value score">72 · Micron</span></div>
-    <div class="row"><span class="label">AVGO</span><span class="value score">70 · Broadcom</span></div>
-    <p class="note">Full protocol applied. Sector screeners continuing to expand candidates.</p>
-  </div>
-
-  <div class="card">
-    <h2>Paper Portfolio (Base $10,000)</h2>
-    <div class="row"><span class="label">Status</span><span class="value">No open positions</span></div>
-    <div class="row"><span class="label">Cash</span><span class="value">$10,000</span></div>
-    <div class="row"><span class="label">Total Return</span><span class="value">0.0%</span></div>
-    <p class="note">Scaled tracking for $1k / $5k / $10k / $25k / $50k / $100k. No retroactive changes. Daily close automation active.</p>
-  </div>
-
-  <div class="card">
-    <h2>Specialized Agents (Phase 1 Complete)</h2>
-    <div class="row"><span class="label">Core</span><span class="value">CIO, Macro, Fundamental, Technical, Quant</span></div>
-    <div class="row"><span class="label">Risk & Challenge</span><span class="value">Risk Manager, Bear Case, Sentiment, Options</span></div>
-    <div class="row"><span class="label">Sector Screeners</span><span class="value">8 active</span></div>
-    <p class="note">Independent assessments. Disagreements to be recorded in journal.</p>
-  </div>
-
-  <div class="card">
-    <h2>Automations (Verified)</h2>
-    <div class="row"><span class="label">Morning Research</span><span class="value">Weekdays 7:30 AM ET</span></div>
-    <div class="row"><span class="label">Daily Close Report</span><span class="value">Weekdays 4:30 PM ET</span></div>
-    <p class="note">Task IDs in verification checklist. Starts with required accountability line.</p>
-  </div>
-
-  <div class="card">
-    <h2>Platform Status</h2>
-    <p class="note">Phase 1 specialized agents complete. Daily automations live. Journal and verification checklist maintained. Highest-impact feasible items done. Full 1,000+ programmatic screen, multi-year backtests, and live hosted auto-updating PWA remain blocked pending data infrastructure and hosting authorization. All paper trading only.</p>
-  </div>
-
-  <footer>
-    Research & paper trading only. Not investment advice. Verify independently.<br>
-    <span class="updated">Updated Dec 14, 2026 00:17 EST · Live at https://riveparedesgmailcom.github.io/cio-desk/</span>
-  </footer>
-</body>
-</html>
+<main><header><div class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="11" fill="#b698ff"/><path d="M7 23L14 12L18 18L24 9M16 25L26 14" stroke="#201736" stroke-width="3" stroke-linecap="round" fill="none"/></svg>CIO Desk</div><nav></nav><span class="badge">Paper only</span></header><div id="view"></div><footer><small>Paper trading only · Not investment advice · Verify independently · Delayed market data</small></footer></main>
+<script>
+const model={
+ dates:['Dec 13','Dec 14'],
+ equity:[10000,10000],
+ spy:[10000,10000],
+ cash:10000,
+ stocks:[['MU','Micron',756.75,6.62,0,0,0,0,'#c3a6ff','Score 72 · Full protocol. Watching. Delayed last close ~$756.75'],['AVGO','Broadcom',350.80,8.72,0,0,0,0,'#ff9baf','Score 70 · Full protocol. Watching. Delayed last close ~$350.80']],
+ events:[['Dec 14','Platform','Vercel deployed','Live'],['Dec 13','Journal','Paper portfolio started','$10,000 cash'],['Dec 13','Research','No BUY NOW issued','Cautious regime']]
+};
+const $=s=>document.querySelector(s),money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD'}),pct=x=>(x>=0?'+':'')+x.toFixed(2)+'%',tone=x=>x>=0?'up':'down',last=a=>a[a.length-1],m=model;
+let range=1,filter=0;
+const icons=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M3 18l6-8 5 4 7-10M15 4h6v6','M5 3h14v18H5zM9 8h6M9 12h6M9 16h3'];
+$('nav').innerHTML=['Overview','Watchlist','Journal'].map((n,i)=>'<button onclick="page('+i+')"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="'+icons[i]+'"/></svg>'+n+'</button>').join('');
+function stocks(list){return list.map(([t,n,v,d,e,s,g,q,c,note])=>`<details class="stock"><summary><div class="pair"><span class="symbol" style="color:${c}">${t[0]}</span><div><b>${t}</b><small>${n}</small></div></div><div class="price"><b>${money(v)}</b><small class="${tone(d)}">${pct(d)}</small></div><span class="arrow">›</span></summary><div class="detail"><p>${note}</p><div class="stats">${['Score','Status','Target'].map((k,i)=>'<div><small>'+k+'</small><b>'+(['72 / 70','Watching','TBD'][i])+'</b></div>').join('')}</div></div></details>`).join('')}
+function page(i){
+document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+const invested=0;
+$('#view').innerHTML=i===0?`<div class="grid"><div class="stack"><article class="hero"><div class="row"><span class="muted">Paper portfolio</span><span class="muted" id="stamp">Dec 14 · No activity</span></div><h1>${money(last(m.equity))}</h1><div id="gain"></div><div class="ranges">${['1D','1W','2W','1M'].map((k,j)=>'<button onclick="draw('+[1,5,10,20][j]+')">'+k+'</button>').join('')}</div><div id="read" class="row"></div><svg class="chart" role="img" aria-label="Portfolio equity (flat)"></svg><div class="row muted" id="dates"></div></article>
+<article><div class="row"><h2>Allocation</h2><span class="purple">${invested.toFixed(1)}% invested</span></div><div class="line"><i style="width:${invested}%"></i></div><div class="row"><small>Positions <b class="purple">${money(0)}</b></small><small>Cash <b>${money(m.cash)}</b></small></div></article>
+<article><h2>Confirmed 70+</h2>${stocks(m.stocks)}</article></div>
+<div class="stack"><article><h2>Agents</h2><p>CIO, Macro, Fundamental, Technical, Quant, Risk, Bear Case, Sentiment, Options + 8 sector screeners. Independent assessments.</p></article><article><h2>Automations</h2><p>Morning research weekdays 7:30 AM ET<br>Daily close report weekdays 4:30 PM ET</p></article><article><h2>Daily recommendations</h2><p>None issued. Cautious regime. Waiting for confirmation on 70+ names.</p></article></div></div>`:i===1?`<article><h2>Watchlist</h2><div class="ranges">${['All','Held','Watching'].map((x,j)=>'<button aria-pressed="'+(filter===j)+'" onclick="filter='+j+';page(1)">'+x+'</button>').join('')}</div><small>Delayed prices · Tap for notes</small>${stocks(m.stocks.filter(x=>!filter||(filter===1)===!!x[7]))}</article>`:`<article><h2>Recent journal</h2><p>Immutable paper record · No fills</p>${m.events.map(([date,t,n,v])=>'<div class="row entry"><div><b>'+t+'</b><small>'+date+' · '+n+'</small></div><b>'+v+'</b></div>').join('')}</article>`;
+if(!i)draw(range);window.scrollTo(0,0)}
+function draw(r){
+range=r;document.querySelectorAll('.ranges button').forEach((b,j)=>b.setAttribute('aria-pressed',[1,5,10,20][j]===r));
+let norm=a=>a.slice(-Math.min(r+1,a.length)).map((v,i,z)=>100*(v/z[0]-1)),a=norm(m.equity),b=norm(m.spy),dates=m.dates.slice(-Math.min(r+1,m.dates.length)),gain=last(m.equity)-m.equity.at(-Math.min(r+1,m.equity.length));
+$('#gain').innerHTML='<b class="'+tone(gain)+'">'+(gain>=0?'+':'')+money(gain)+' ('+pct(last(a)||0)+')</b> <span class="muted"> · Flat (no trades)</span>';
+let svg=$('.chart'),w=svg.clientWidth||300,h=svg.clientHeight||160,hi=Math.max(...a,...b,0.1),lo=Math.min(...a,...b,-0.1),x=i=>6+(w-12)*i/(Math.max(1,a.length-1)),y=v=>12+(h-24)*(hi-v)/(hi-lo||1),path=z=>z.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(' ');
+svg.innerHTML=`<defs><linearGradient id="fill" x2="0" y2="1"><stop stop-color="#ae86ff" stop-opacity=".38"/><stop offset="1" stop-color="#ae86ff" stop-opacity=".01"/></linearGradient></defs>`+[0,.33,.66,1].map(k=>'<path d="M0 '+(12+k*(h-24))+'h'+w+'" stroke="#ffffff14" stroke-dasharray="3 5"/>').join('')+`<path d="${path(a)}V${h}H6Z" fill="url(#fill)"/><path d="${path(b)}" stroke="#72c5ff" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/><path d="${path(a)}" stroke="#bc9aff" stroke-linejoin="round" stroke-width="3" fill="none"/><g id="cursor"></g>`;
+function show(i){$('#read').innerHTML='<span class="key"><i class="dot"></i>Desk '+pct(a[i]||0)+'</span><span class="key"><i class="dot blue"></i>SPY '+pct(b[i]||0)+'</span>';$('#dates').innerHTML='<span>'+(dates[0]||'')+'</span><b class="purple">'+(dates[i]||'')+'</b><span>'+(last(dates)||'')+'</span>';$('#cursor').innerHTML=`<path d="M${x(i)} 0V${h}" stroke="#ffffff30"/><circle cx="${x(i)}" cy="${y(a[i]||0)}" r="5" stroke="#eee4ff" stroke-width="2" fill="#aa79ff"/>`}
+svg.onpointerdown=svg.onpointermove=e=>show(Math.max(0,Math.min(a.length-1,Math.round((e.clientX-svg.getBoundingClientRect().left-6)*(a.length-1)/(w-12)))));svg.onpointerleave=svg.onpointerup=()=>show(a.length-1);show(a.length-1)}
+window.onresize=()=>{if($('.chart'))draw(range)};page(0)
+</script></html>
